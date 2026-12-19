@@ -1,0 +1,58 @@
+NOM 1.0.0
+
+plugin 7eDiTrPl01 2026-12-19T00:00:00Z {
+    plugin_spec 0.3.0
+    id stratomicon-editor
+    name "Stratomicon editor"
+    version 0.1.0
+    description "Minimal external desktop code and text editor plugin skeleton for Stratomicon."
+    origin external
+    permissions config:read config:write file:read file:write
+
+    ui ui-main 2026-12-19T00:00:00Z {
+        entry "ui/stratomicon-editor.js"
+        styles "ui/stratomicon-editor.css"
+    }
+
+    ui_slot slot-ribbon 2026-12-19T00:00:00Z {
+        id editor-ribbon
+        region ribbon
+        title "Editor"
+        icon code
+        order 40
+    }
+
+    ui_slot slot-viewport 2026-12-19T00:00:00Z {
+        id editor-workspace
+        region viewport
+        title "Stratomicon editor"
+        tabs true
+        default false
+        order 40
+    }
+
+    ui_slot slot-status 2026-12-19T00:00:00Z {
+        id editor-status
+        region status_bar
+        title "Editor status"
+        align right
+        order 45
+    }
+
+    ui_slot slot-settings 2026-12-19T00:00:00Z {
+        id editor-settings
+        region settings
+        title "Stratomicon editor"
+        order 45
+    }
+
+    ruleset_file rs-config 2026-12-19T00:00:00Z {
+        path "rulesets/config.nom"
+    }
+
+    config_section cfg-default 2026-12-19T00:00:00Z {
+        section config
+        tier_policy portable
+        description "Editor indentation, wrapping, and gutter display preferences."
+    }
+}

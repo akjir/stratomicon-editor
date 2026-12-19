@@ -1,0 +1,285 @@
+{
+    "folders": [
+        {
+            "name": "stratomicon-editor",
+            "path": "."
+        }
+    ],
+    "settings": {
+        "editor.detectIndentation": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "files.encoding": "utf8",
+        "files.eol": "\n",
+        "files.insertFinalNewline": true,
+        "files.trimFinalNewlines": true,
+        "files.trimTrailingWhitespace": true,
+        "[markdown]": {
+            "files.trimTrailingWhitespace": true
+        },
+        "outline.collapseItems": "alwaysCollapse",
+        "files.exclude": {
+            "**/.DS_Store": true,
+            "**/__pycache__": true,
+            "**/*.swp": true,
+            "**/*.swo": true
+        },
+        "files.watcherExclude": {
+            "**/.git/objects/**": true,
+            "**/.git/subtree-cache/**": true,
+            "**/__pycache__/**": true,
+            "**/build/**": true,
+            "**/dist/**": true,
+            "**/node_modules/**": true,
+            "**/target/**": true
+        },
+        "search.exclude": {
+            "**/.git/**": true,
+            "**/__pycache__/**": true,
+            "**/build/**": true,
+            "**/dist/**": true,
+            "**/node_modules/**": true,
+            "**/target/**": true,
+            "**/*.nomp": true
+        },
+        "javascript.validate.enable": true,
+        "javascript.preferences.importModuleSpecifier": "relative",
+        "javascript.preferences.importModuleSpecifierEnding": "js",
+        "javascript.preferences.quoteStyle": "double",
+        "javascript.updateImportsOnFileMove.enabled": "always",
+        "typescript.preferences.quoteStyle": "double",
+        "css.validate": true
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Verify (full)",
+                "type": "shell",
+                "command": "bash",
+                "args": [
+                    "scripts/verify.sh"
+                ],
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "group": {
+                    "kind": "test",
+                    "isDefault": true
+                },
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "shared",
+                    "clear": true
+                },
+                "problemMatcher": [
+                    "$tsc",
+                    {
+                        "owner": "stratomicon-rules",
+                        "fileLocation": [
+                            "relative",
+                            "${workspaceFolder}"
+                        ],
+                        "pattern": {
+                            "regexp": "^\\s*\\[error\\]\\s+([^:\\s][^:]*):(\\d+):\\s+(.+)$",
+                            "file": 1,
+                            "line": 2,
+                            "message": 3
+                        }
+                    }
+                ]
+            },
+            {
+                "label": "Verify (fast)",
+                "type": "shell",
+                "command": "bash",
+                "args": [
+                    "scripts/verify.sh",
+                    "--fast"
+                ],
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "group": "test",
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "shared",
+                    "clear": true
+                },
+                "problemMatcher": [
+                    "$tsc",
+                    {
+                        "owner": "stratomicon-rules",
+                        "fileLocation": [
+                            "relative",
+                            "${workspaceFolder}"
+                        ],
+                        "pattern": {
+                            "regexp": "^\\s*\\[error\\]\\s+([^:\\s][^:]*):(\\d+):\\s+(.+)$",
+                            "file": 1,
+                            "line": 2,
+                            "message": 3
+                        }
+                    }
+                ]
+            },
+            {
+                "label": "Pack plugin (.nomp)",
+                "type": "shell",
+                "command": "bash",
+                "args": [
+                    "scripts/pack-plugin.sh"
+                ],
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "group": {
+                    "kind": "build",
+                    "isDefault": true
+                },
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "shared",
+                    "clear": true
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Check rules (with advisories)",
+                "type": "shell",
+                "command": "python3",
+                "args": [
+                    "scripts/check-rules.py",
+                    "--show-advisories"
+                ],
+                "windows": {
+                    "command": "python",
+                    "args": [
+                        "scripts/check-rules.py",
+                        "--show-advisories"
+                    ]
+                },
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "group": "test",
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "shared",
+                    "clear": true
+                },
+                "problemMatcher": [
+                    {
+                        "owner": "stratomicon-rules",
+                        "fileLocation": [
+                            "relative",
+                            "${workspaceFolder}"
+                        ],
+                        "pattern": {
+                            "regexp": "^\\s*\\[error\\]\\s+([^:\\s][^:]*):(\\d+):\\s+(.+)$",
+                            "file": 1,
+                            "line": 2,
+                            "message": 3
+                        }
+                    }
+                ]
+            },
+            {
+                "label": "Run Node tests",
+                "type": "shell",
+                "command": "node",
+                "args": [
+                    "--test",
+                    "tests/"
+                ],
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "group": "test",
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "shared",
+                    "clear": true
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Run active test file",
+                "type": "shell",
+                "command": "node",
+                "args": [
+                    "--test",
+                    "${file}"
+                ],
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "group": "test",
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "shared",
+                    "clear": true
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Typecheck JS (tsc)",
+                "type": "shell",
+                "command": "tsc",
+                "args": [
+                    "--noEmit",
+                    "-p",
+                    "jsconfig.json"
+                ],
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "group": "test",
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "shared",
+                    "clear": true
+                },
+                "problemMatcher": [
+                    "$tsc"
+                ]
+            }
+        ]
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Debug active test file",
+                "type": "node",
+                "request": "launch",
+                "runtimeArgs": [
+                    "--test"
+                ],
+                "program": "${file}",
+                "cwd": "${workspaceFolder}",
+                "console": "integratedTerminal",
+                "autoAttachChildProcesses": true,
+                "skipFiles": [
+                    "<node_internals>/**"
+                ]
+            },
+            {
+                "name": "Debug all Node tests",
+                "type": "node",
+                "request": "launch",
+                "runtimeExecutable": "node",
+                "runtimeArgs": [
+                    "--test",
+                    "tests/"
+                ],
+                "cwd": "${workspaceFolder}",
+                "console": "integratedTerminal",
+                "autoAttachChildProcesses": true,
+                "skipFiles": [
+                    "<node_internals>/**"
+                ]
+            }
+        ]
+    }
+}

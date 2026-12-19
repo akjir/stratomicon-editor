@@ -1,0 +1,82 @@
+/* Plugin-scoped styles for stratomicon-editor using Stratomicon CSS custom properties only. */
+
+.se-pane {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 24px;
+    background: var(--workspace-bg, var(--bg));
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.se-pane-focused {
+    outline: 1px solid var(--border-subtle, var(--border));
+    outline-offset: -1px;
+}
+
+.se-placeholder-card {
+    max-width: 480px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.se-placeholder-title {
+    margin: 0 0 8px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.se-placeholder-body {
+    margin: 0 0 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.se-placeholder-meta {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.se-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.se-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+}
+
+.se-input {
+    width: 72px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+}
+
+.se-status-text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+}

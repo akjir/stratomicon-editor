@@ -1,0 +1,43 @@
+NOM 1.0.0
+
+ruleset 7eDiRsCf01 2026-12-19T00:00:00Z {
+    ruleset_spec 0.5.0
+    version 0.1.0
+    namespace stratomicon-editor
+    description "Declarative configuration schema for the stratomicon-editor plugin."
+
+    block_rule cfg-stratomicon-editor 2026-12-19T00:00:00Z {
+        directive stratomicon-editor_config
+        applies_to config
+        description "Editor indentation, wrapping, and gutter display options for stratomicon-editor."
+        unknown_fields reject
+        field tab-size {
+            name tab_size
+            cardinality 0 1
+            description "Visual tab width in spaces for open editor buffers."
+            arg 1 {
+                type int
+                range 2 8
+                default 4
+            }
+        }
+        field word-wrap {
+            name word_wrap
+            cardinality 0 1
+            description "Wrap long lines within the editor viewport width."
+            arg 1 {
+                type bool
+                default false
+            }
+        }
+        field line-numbers {
+            name line_numbers
+            cardinality 0 1
+            description "Display line numbers in the editor gutter."
+            arg 1 {
+                type bool
+                default true
+            }
+        }
+    }
+}
